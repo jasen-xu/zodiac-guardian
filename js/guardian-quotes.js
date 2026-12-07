@@ -393,15 +393,58 @@ function getTodayGuardianQuote(today) {
     return { index: idx, text: GUARDIAN_QUOTES[idx], dateKey: String(dateKey) };
 }
 
-// 页面自动注入（仅当存在 #dailyQuoteText 时生效，不影响其它页面）
+/**
+ * FNV-1a 32-bit 哈希（字符串输入）
+ * 用于将「生肖id + 日期」混合种子打散到语料池各处
+ */
+function _hashString(str) {
+    var h = 2166136261 >>> 0;
+    for (var i = 0; i < str.length; i++) {
+        h ^= str.charCodeAt(i);
+        h = Math.imul(h, 16777619) >>> 0;
+    }
+    return h >>> 0;
+}
+
+/**
+ * 返回指定生肖 + 指定日期的守护语
+ * 规则：同一生肖 + 同一天 → 固定同一句；不同生肖可不同；次日零点自动切换
+ * @param {string} zodiacId 生肖标识（如 'rat','ox'...）
+ * @param {Date}   [date]   可注入日期，方便测试
+ * @returns {{ index:number, text:string, dateKey:string, zodiacId:string }}
+ */
+function getGuardianQuoteFor(zodiacId, date) {
+    var d = date || new Date();
+    var y = d.getFullYear();
+    var m = d.getMonth() + 1;
+    var day = d.getDate();
+    var dateKey = y * 10000 + m * 100 + day;
+    // 混合种子：生肖id + 日期，确保不同生肖同一天也可出不同句
+    var seed = (zodiacId || '') + '_' + dateKey;
+    var idx = _hashString(seed) % GUARDIAN_QUOTES.length;
+    return { index: idx, text: GUARDIAN_QUOTES[idx], dateKey: String(dateKey), zodiacId: zodiacId };
+}
+
+// 页面自动注入（仅当存在 #dailyQuoteText 时生效）
 if (typeof document !== 'undefined') {
     document.addEventListener('DOMContentLoaded', function() {
         var el = document.getElementById('dailyQuoteText');
         if (!el) return;
-        var q = getTodayGuardianQuote();
+        // 检测是否在详情页（URL 带 ?id=xxx）
+        var params = new URLSearchParams(window.location.search);
+        var zodiacId = params.get('id');
+        var q;
+        if (zodiacId) {
+            // 详情页：生肖 + 日期混合种子
+            q = getGuardianQuoteFor(zodiacId);
+        } else {
+            // 列表页或其他页面（兼容分享页）：纯日期种子
+            q = getTodayGuardianQuote();
+        }
         el.textContent = '「' + q.text + '」';
         el.setAttribute('data-date-key', q.dateKey);
         el.setAttribute('data-index', String(q.index));
+        if (q.zodiacId) el.setAttribute('data-zodiac', q.zodiacId);
     });
 }
 
@@ -409,4 +452,5 @@ if (typeof document !== 'undefined') {
 if (typeof window !== 'undefined') {
     window.GUARDIAN_QUOTES = GUARDIAN_QUOTES;
     window.getTodayGuardianQuote = getTodayGuardianQuote;
+    window.getGuardianQuoteFor = getGuardianQuoteFor;
 }

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title id="shareTitle">今日守护语 · 生肖守护 | 易道</title>
+    <meta name="description" content="一句温柔的心安寄语，与传统生肖民俗文化相伴。易道 · 仅供传统民俗文化科普参考。">
+    <meta property="og:title" content="今日守护语 · 生肖守护 | 易道">
+    <meta property="og:description" content="一句温柔的心安寄语，与传统生肖民俗文化相伴。">
+    <meta property="og:type" content="website">
+    <link rel="stylesheet" href="css/style.css?v=20261207-2">
+</head>
+<body class="share-page">
+    <div class="share-full">
+        <img class="share-bg" id="shareBg" src="" alt="">
+        <div class="share-card">
+            <div class="share-brand">易道 · 生肖守护</div>
+            <img class="share-image" id="shareImage" src="" alt="生肖守护神">
+            <div class="share-guardian" id="shareGuardian"></div>
+            <div class="share-zodiac-tag" id="shareZodiacTag"></div>
+
+            <div class="daily-quote-label">今日守护语</div>
+            <p class="daily-quote-text" id="shareQuote"></p>
+
+            <div class="share-actions">
+                <a class="share-cta" id="shareBackBtn" href="guardian.html">查看我的生肖守护 ›</a>
+                <button class="share-forward" id="shareForwardBtn" type="button">分享给朋友</button>
+            </div>
+
+            <p class="share-note">传统民俗文化科普 · 心安寄语，温柔相伴，仅供参考</p>
+        </div>
+    </div>
+
+    <script src="js/zodiac-data.js?v=20260728"></script>
+    <script src="js/guardian-quotes.js?v=20261207-2"></script>
+    <script>
+    (function () {
+        var params = new URLSearchParams(window.location.search);
+        var zid = params.get('id');
+        var dParam = params.get('d');
+
+        // 由 URL 携带的日期参数还原种子日期，保证与详情页「同生肖+同日」完全一致
+        var date = null;
+        if (dParam && /^\d{8}$/.test(dParam)) {
+            date = new Date(
+                parseInt(dParam.slice(0, 4), 10),
+                parseInt(dParam.slice(4, 6), 10) - 1,
+                parseInt(dParam.slice(6, 8), 10)
+            );
+        }
+
+        var zodiac = null;
+        if (typeof zodiacData !== 'undefined' && zid) {
+            zodiac = zodiacData.find(function (z) { return z.id === zid; });
+        }
+
+        // 若缺少有效生肖，回退到列表页
+        if (!zodiac) {
+            window.location.replace('guardian.html');
+            return;
+        }
+
+        document.getElementById('shareBg').src = zodiac.image;
+        var img = document.getElementById('shareImage');
+        img.src = zodiac.image;
+        img.alt = zodiac.guardian + ' · ' + zodiac.name + '生肖守护';
+        document.getElementById('shareGuardian').textContent = zodiac.guardian;
+        document.getElementById('shareZodiacTag').textContent = '生肖' + zodiac.name;
+
+        // 取该生肖 + 该日期的守护语（与详情页同一取值逻辑）
+        var quoteText = '';
+        if (typeof getGuardianQuoteFor === 'function') {
+            var q = getGuardianQuoteFor(zodiac.id, date);
+            quoteText = q.text;
+            document.getElementById('shareQuote').textContent = '「' + q.text + '」';
+            var qe = document.getElementById('shareQuote');
+            qe.setAttribute('data-date-key', q.dateKey);
+            qe.setAttribute('data-index', String(q.index));
+            qe.setAttribute('data-zodiac', q.zodiacId);
+        }
+
+        // 回流：查看自己的生肖守护
+        document.getElementById('shareBackBtn').href = 'guardian.html?id=' + encodeURIComponent(zodiac.id);
+
+        // 分享标题/描述
+        document.getElementById('shareTitle').textContent =
+            '生肖' + zodiac.name + ' · 今日守护语 | 易道生肖守护';
+
+        // 裂变：调用系统分享，或复制链接
+        var forwardBtn = document.getElementById('shareForwardBtn');
+        forwardBtn.addEventListener('click', function () {
+            var shareUrl = window.location.href;
+            var payload = {
+                title: '生肖' + zodiac.name + ' · 今日守护语 | 易道生肖守护',
+                text: '「' + quoteText + '」——来易道看看你的生肖守护与今日守护语',
+                url: shareUrl
+            };
+            if (navigator.share) {
+                navigator.share(payload).catch(function () { /* 用户取消 */ });
+            } else if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(shareUrl).then(function () {
+                    forwardBtn.textContent = '链接已复制，去粘贴给朋友吧';
+                    setTimeout(function () { forwardBtn.textContent = '分享给朋友'; }, 2200);
+                }).catch(function () {
+                    window.prompt('复制以下链接分享给朋友：', shareUrl);
+                });
+            } else {
+                window.prompt('复制以下链接分享给朋友：', shareUrl);
+            }
+        });
+    })();
+    </script>
+</body>
+</html>

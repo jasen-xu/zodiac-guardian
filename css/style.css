@@ -4061,6 +4061,221 @@ body.home-page {
     }
 }
 
+/* ---- 今日守护语：详情页浮动卡片（国风米色底、棕金描边、衬线字） ---- */
+.daily-quote-floating {
+    position: absolute;
+    left: 50%;
+    bottom: 150px;
+    transform: translateX(-50%);
+    width: min(84vw, 360px);
+    z-index: 25;
+    padding: 16px 20px 15px;
+    background: rgba(245, 230, 200, 0.92);
+    border: 1px solid #C8A860;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
+    animation: fadeInUp 1.2s ease-out;
+    box-sizing: border-box;
+}
+
+@media (max-width: 480px) {
+    .daily-quote-floating {
+        bottom: 122px;
+        width: min(86vw, 340px);
+        padding: 14px 16px 13px;
+    }
+}
+
+/* ---- 分享守护按钮（与每日一签并列） ---- */
+.share-button-bottom {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-left: 12px;
+    padding: 8px 20px;
+    background: rgba(212, 175, 55, 0.22);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    color: #F5E6C8;
+    text-decoration: none;
+    border-radius: 25px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+    border: 1px solid rgba(212, 175, 55, 0.55);
+    vertical-align: middle;
+}
+
+.share-button-bottom:hover {
+    background: rgba(212, 175, 55, 0.35);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    border-color: rgba(212, 175, 55, 0.8);
+}
+
+/* ---- 守护语分享页（全屏沉浸 + 品牌 + 回流） ---- */
+.share-page {
+    margin: 0;
+    min-height: 100vh;
+    background: #12100c;
+}
+
+.share-full {
+    position: relative;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 28px 16px;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+.share-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: blur(28px) brightness(0.42);
+    transform: scale(1.15);
+    z-index: 1;
+}
+
+.share-card {
+    position: relative;
+    z-index: 2;
+    width: min(94vw, 420px);
+    box-sizing: border-box;
+    background: rgba(245, 230, 200, 0.96);
+    border: 1px solid #C8A860;
+    border-radius: 16px;
+    box-shadow: 0 12px 44px rgba(0, 0, 0, 0.5);
+    padding: 22px 22px 24px;
+    text-align: center;
+    font-family: 'STKaiti', 'KaiTi', 'SimSun', serif;
+    color: #3E2723;
+}
+
+.share-brand {
+    font-size: 0.85rem;
+    letter-spacing: 4px;
+    color: #8B6914;
+    margin-bottom: 14px;
+}
+
+.share-image {
+    width: 100%;
+    max-width: 300px;
+    height: auto;
+    max-height: 42vh;
+    object-fit: contain;
+    border-radius: 10px;
+    border: 2px solid #C8A860;
+    box-shadow: 0 4px 18px rgba(120, 80, 20, 0.25);
+    background: #2a2118;
+}
+
+.share-guardian {
+    margin-top: 12px;
+    font-size: 1.15rem;
+    letter-spacing: 2px;
+    color: #5A3E12;
+}
+
+.share-zodiac-tag {
+    display: inline-block;
+    margin-top: 6px;
+    font-size: 0.82rem;
+    letter-spacing: 2px;
+    color: #8B6914;
+    padding: 3px 14px;
+    border: 1px solid rgba(139, 105, 20, 0.35);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.5);
+}
+
+.share-card .daily-quote-label {
+    margin-top: 18px;
+}
+
+.share-card .daily-quote-text {
+    margin-top: 10px;
+    color: #3E2723;
+}
+
+.share-actions {
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    align-items: center;
+}
+
+.share-cta {
+    display: inline-block;
+    width: 100%;
+    max-width: 280px;
+    box-sizing: border-box;
+    padding: 12px 20px;
+    background: linear-gradient(135deg, #8B6914 0%, #C8A860 100%);
+    color: #FFF8E7;
+    text-decoration: none;
+    border-radius: 26px;
+    font-size: 1rem;
+    letter-spacing: 2px;
+    box-shadow: 0 4px 16px rgba(120, 80, 20, 0.35);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.share-cta:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 7px 22px rgba(120, 80, 20, 0.45);
+}
+
+.share-forward {
+    cursor: pointer;
+    width: 100%;
+    max-width: 280px;
+    box-sizing: border-box;
+    padding: 11px 20px;
+    background: transparent;
+    color: #8B6914;
+    border: 1px solid #C8A860;
+    border-radius: 26px;
+    font-size: 0.95rem;
+    letter-spacing: 2px;
+    font-family: inherit;
+    transition: background 0.25s ease;
+}
+
+.share-forward:hover {
+    background: rgba(200, 168, 96, 0.15);
+}
+
+.share-note {
+    margin: 16px 0 0;
+    font-size: 0.72rem;
+    letter-spacing: 1px;
+    color: rgba(90, 62, 18, 0.7);
+    line-height: 1.7;
+}
+
+@media (max-width: 480px) {
+    .share-card {
+        padding: 18px 16px 20px;
+    }
+    .share-image {
+        max-height: 36vh;
+    }
+}
+
 .guardian-zodiac-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);

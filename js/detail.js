@@ -116,6 +116,38 @@ function showDetailPage(zodiacId) {
             console.log('自动播放被浏览器阻止，需要用户交互后才能播放:', error);
         });
     }
+
+    // 今日守护语（同一生肖 + 同一天固定同一句，次日零点自动切换）
+    var q = null;
+    if (typeof getGuardianQuoteFor === 'function') {
+        q = getGuardianQuoteFor(zodiac.id);
+        var quoteEl = document.getElementById('dailyQuoteText');
+        if (quoteEl) {
+            quoteEl.textContent = '「' + q.text + '」';
+            quoteEl.setAttribute('data-date-key', q.dateKey);
+            quoteEl.setAttribute('data-index', String(q.index));
+            quoteEl.setAttribute('data-zodiac', q.zodiacId);
+        }
+    }
+
+    // 分享守护：携带生肖与日期参数，保证分享页与当日同生肖完全一致
+    var shareBtn = document.getElementById('shareGuardianBtn');
+    if (shareBtn) {
+        var dateKey = q ? q.dateKey : '';
+        shareBtn.href = 'share-guardian.html?id=' + encodeURIComponent(zodiac.id) + '&d=' + encodeURIComponent(dateKey);
+        shareBtn.addEventListener('click', function (e) {
+            // 允许默认跳转打开分享页；同时尝试调用系统分享（可用时）
+            if (navigator.share) {
+                e.preventDefault();
+                var shareUrl = location.origin + location.pathname.replace('guardian.html', 'share-guardian.html') + '?id=' + encodeURIComponent(zodiac.id) + '&d=' + encodeURIComponent(dateKey);
+                navigator.share({
+                    title: zodiac.name + ' · 今日守护语 | 易道生肖守护',
+                    text: '「' + (q ? q.text : '') + '」',
+                    url: shareUrl
+                }).catch(function () { /* 用户取消，忽略 */ });
+            }
+        });
+    }
 }
 
 // 点击印章按钮播放视频
