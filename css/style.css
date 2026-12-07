@@ -4061,24 +4061,43 @@ body.home-page {
     }
 }
 
-/* ---- 今日守护语：详情页浮动卡片（国风米色底、棕金描边、衬线字） ---- */
+/* ---- 今日守护语：详情页浮动卡片（透明底不挡图 + 细描边 + 可读文字） ---- */
 .daily-quote-floating {
     position: absolute;
-    left: 50%;
+    left: 0;
+    right: 0;
     bottom: 150px;
-    transform: translateX(-50%);
+    margin: 0 auto;
     width: min(84vw, 360px);
     z-index: 25;
-    padding: 16px 20px 15px;
-    background: rgba(245, 230, 200, 0.92);
-    border: 1px solid #C8A860;
+    padding: 14px 18px 13px;
+    background: rgba(18, 12, 4, 0.18);
+    border: 1px solid rgba(200, 168, 96, 0.6);
     border-radius: 12px;
     text-align: center;
-    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
-    backdrop-filter: blur(3px);
-    -webkit-backdrop-filter: blur(3px);
-    animation: fadeInUp 1.2s ease-out;
+    box-shadow: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    animation: quoteFadeIn 1s ease-out;
     box-sizing: border-box;
+}
+
+/* 透明底叠图仍保对比度：小标签与短句改浅色字 + 深色描边阴影，任何背景图上都不糊 */
+.daily-quote-floating .daily-quote-label {
+    color: #F0DCA8;
+    background: rgba(18, 12, 4, 0.28);
+    border-color: rgba(240, 220, 168, 0.5);
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85);
+}
+
+.daily-quote-floating .daily-quote-text {
+    color: #FFF6E0;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9), 0 0 2px rgba(0, 0, 0, 0.7);
+}
+
+@keyframes quoteFadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
 }
 
 @media (max-width: 480px) {
