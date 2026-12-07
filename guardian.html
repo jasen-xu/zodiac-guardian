@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title id="pageTitle">生肖守护神</title>
-    <link rel="stylesheet" href="css/style.css?v=20260728">
+    <link rel="stylesheet" href="css/style.css?v=20261207-1">
 </head>
 <body>
     <!-- 生肖选择列表页（无 id 参数时显示） -->
@@ -27,6 +27,12 @@
         <div class="cloud-divider">☁ ☁ ☁</div>
 
         <main class="guardian-list-main">
+            <!-- 今日守护语：同一天全站同一句，次日零点自动切换 -->
+            <div class="daily-quote" aria-live="polite">
+                <div class="daily-quote-label">今日守护语</div>
+                <p class="daily-quote-text" id="dailyQuoteText"></p>
+            </div>
+
             <div class="guardian-zodiac-grid" id="guardianZodiacGrid">
                 <!-- 生肖卡片通过 JavaScript 动态生成 -->
             </div>
@@ -97,6 +103,7 @@
 
     <script src="js/toast.js"></script>
     <script src="js/zodiac-data.js?v=20260728"></script>
+    <script src="js/guardian-quotes.js?v=20261207-1"></script>
     <script src="js/detail.js?v=20260728"></script>
     <script src="js/user.js"></script>
 </body>

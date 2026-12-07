@@ -4012,6 +4012,55 @@ body.home-page {
     padding: 20px 24px 50px;
 }
 
+/* ---- 今日守护语：国风卡片（米色底、棕金描边、衷线字） ---- */
+.daily-quote {
+    max-width: 620px;
+    margin: 0 auto 26px;
+    padding: 22px 28px 20px;
+    background: rgba(245, 230, 200, 0.55);
+    border: 1px solid #C8A860;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 3px 14px rgba(120, 80, 20, 0.08);
+    animation: fadeInUp 1.2s ease-out;
+}
+
+.daily-quote-label {
+    display: inline-block;
+    font-size: 0.78rem;
+    letter-spacing: 3px;
+    color: #8B6914;
+    padding: 3px 14px;
+    border: 1px solid rgba(139, 105, 20, 0.35);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.5);
+    margin-bottom: 12px;
+    font-family: 'STKaiti', 'KaiTi', 'SimSun', serif;
+}
+
+.daily-quote-text {
+    margin: 0;
+    font-size: 1.05rem;
+    line-height: 1.9;
+    color: #3E2723;
+    letter-spacing: 1.5px;
+    font-family: 'STKaiti', 'KaiTi', 'SimSun', serif;
+    word-break: break-word;
+    overflow-wrap: break-word;
+}
+
+@media (max-width: 480px) {
+    .daily-quote {
+        margin: 0 4px 20px;
+        padding: 18px 18px 16px;
+    }
+    .daily-quote-text {
+        font-size: 0.98rem;
+        line-height: 1.85;
+        letter-spacing: 1px;
+    }
+}
+
 .guardian-zodiac-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
