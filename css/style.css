@@ -4072,7 +4072,7 @@ body.home-page {
     z-index: 25;
     padding: 14px 18px 13px;
     background: transparent;
-    border: 1px solid rgba(200, 168, 96, 0.6);
+    border: none;
     border-radius: 12px;
     text-align: center;
     box-shadow: none;
